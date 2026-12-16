@@ -40,32 +40,33 @@ members = [
 [workspace.dependencies]
 
 # ── 知识库自身的抽象层与基础设施 ──────────────────────────────────────
-abs_art-facade = { git = "https://gitee.com/lino_snsalias/abs_art.git" }
-abs_async_iter = { git = "https://gitee.com/lino_snsalias/abs_async_iter.git" }
-abs_str = { git = "https://gitee.com/lino_snsalias/abs_str-rs.git" }
-anylr = {git = "https://gitee.com/lino_snsalias/anylr.rs.git", branch = "dev/0.2.0" }
+abs_art-facade = { git = "https://github.com/ljsnogard/abs_art.git" }
+abs_async_iter = { git = "https://github.com/ljsnogard/abs_async_iter.git" }
+abs_str = { git = "https://github.com/ljsnogard/abs_str-rs.git" }
+anylr = {git = "https://github.com/ljsnogard/anylr.rs.git", branch = "dev/0.2.0" }
 
-abs_buff = { git = "https://gitee.com/lino_snsalias/buffex.rs.git" }
+abs_buff = { git = "https://github.com/ljsnogard/buffex.rs.git" }
 
-abs_cancel = { git = "https://gitee.com/lino_snsalias/cancel_rs.git" }
-gen_mcf2 = { git = "https://gitee.com/lino_snsalias/cancel_rs.git" }
+abs_cancel = { git = "https://github.com/ljsnogard/cancel_rs.git" }
+gen_mcf2 = { git = "https://github.com/ljsnogard/cancel_rs.git" }
 
-abs_denco = { git = "https://gitee.com/lino_snsalias/denco.rs.git" }
-denco_macro = { git = "https://gitee.com/lino_snsalias/denco.rs.git" }
-mp_denco = { git = "https://gitee.com/lino_snsalias/denco.rs.git" }
-json_denco = { git = "https://gitee.com/lino_snsalias/denco.rs.git" }
+abs_denco = { git = "https://github.com/ljsnogard/denco.rs.git" }
+denco_macro = { git = "https://github.com/ljsnogard/denco.rs.git" }
+mp_denco = { git = "https://github.com/ljsnogard/denco.rs.git" }
+json_denco = { git = "https://github.com/ljsnogard/denco.rs.git" }
 
-mm_ptr = { git = "https://gitee.com/lino_snsalias/mm_ptr.git", branch = "dev/0.2.0" }
+mm_ptr = { git = "https://github.com/ljsnogard/mm_ptr.git", branch = "dev/0.2.0" }
 
 # ── mptp_rpc / smux_v1（本机传输的新栈） ──────────────────────────────
 #
-# `rpc_core_v1` / `rpc_svc_macro` 已切到 github 固定 rev。
-# `smux_v1` 取 gitee：`abs_mptp` 依赖的 `abs_smux` 也来自同一个 gitee 仓库，
+# `rpc_core_v1` / `rpc_svc_macro` 固定到旧 API 基线上的依赖源迁移提交，
+# 避免随 mptp_rpc 的后续重构引入接口变化。
+# `smux_v1` 取 github：`abs_mptp` 依赖的 `abs_smux` 也来自同一个 github 仓库，
 # 用 path 会变成两个 source。
-rpc_core_v1 = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "9573e157188276cba08c8d11be62a8af528ef011", default-features = false }
-rpc_svc_macro = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "9573e157188276cba08c8d11be62a8af528ef011" }
-smux_v1 = { git = "https://gitee.com/lino_snsalias/smux_v1.rs.git", default-features = false }
-buffex_compio_adapt = { git = "https://gitee.com/lino_snsalias/buffex.rs.git" }
+rpc_core_v1 = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "98985bea03eeab5b868835182c7b21553bd917f1", default-features = false }
+rpc_svc_macro = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "98985bea03eeab5b868835182c7b21553bd917f1" }
+smux_v1 = { git = "https://github.com/ljsnogard/smux_v1.rs.git", default-features = false }
+buffex_compio_adapt = { git = "https://github.com/ljsnogard/buffex.rs.git" }
 
 
 # ── 通用工具：至少两个成员在用 ────────────────────────────────────────
