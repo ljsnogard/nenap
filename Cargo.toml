@@ -40,22 +40,22 @@ members = [
 [workspace.dependencies]
 
 # ── 知识库自身的抽象层与基础设施 ──────────────────────────────────────
-abs_art-facade = { git = "https://github.com/ljsnogard/abs_art.git" }
-abs_async_iter = { git = "https://github.com/ljsnogard/abs_async_iter.git" }
-abs_str = { git = "https://github.com/ljsnogard/abs_str-rs.git" }
+abs_art-facade = { git = "https://github.com/ljsnogard/abs_art.git", branch = "chore/github-deps-60cce846" }
+abs_async_iter = { git = "https://github.com/ljsnogard/abs_async_iter.git", branch = "chore/github-deps-b3fc0702" }
+abs_str = { git = "https://github.com/ljsnogard/abs_str-rs.git", rev = "7f4c5a0e98e25e8b59df4270b61736d94054851f" }
 anylr = {git = "https://github.com/ljsnogard/anylr.rs.git", branch = "dev/0.2.0" }
 
-abs_buff = { git = "https://github.com/ljsnogard/buffex.rs.git" }
+abs_buff = { git = "https://github.com/ljsnogard/buffex.rs.git", branch = "chore/github-deps-bc22a12d" }
 
-abs_cancel = { git = "https://github.com/ljsnogard/cancel_rs.git" }
-gen_mcf2 = { git = "https://github.com/ljsnogard/cancel_rs.git" }
+abs_cancel = { git = "https://github.com/ljsnogard/cancel_rs.git", branch = "chore/github-deps-42f472ac" }
+gen_mcf2 = { git = "https://github.com/ljsnogard/cancel_rs.git", branch = "chore/github-deps-42f472ac" }
 
-abs_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
-denco_macro = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
-mp_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
-json_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
+abs_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "chore/github-deps-5694eafe" }
+denco_macro = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "chore/github-deps-5694eafe" }
+mp_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "chore/github-deps-5694eafe" }
+json_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "chore/github-deps-5694eafe" }
 
-mm_ptr = { git = "https://github.com/ljsnogard/mm_ptr.git", branch = "dev/0.2.0" }
+mm_ptr = { git = "https://github.com/ljsnogard/mm_ptr.git", branch = "chore/github-deps-f5201d1b" }
 
 # ── mptp_rpc / smux_v1（本机传输的新栈） ──────────────────────────────
 #
@@ -63,12 +63,11 @@ mm_ptr = { git = "https://github.com/ljsnogard/mm_ptr.git", branch = "dev/0.2.0"
 # 避免随 mptp_rpc 的后续重构引入接口变化。
 # `smux_v1` 取 github：`abs_mptp` 依赖的 `abs_smux` 也来自同一个 github 仓库，
 # 用 path 会变成两个 source。
-rpc_core_v1 = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "8f3b978ebd9e120bcbcfea8a7fe30de8136f8482", default-features = false }
-rpc_svc_macro = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "8f3b978ebd9e120bcbcfea8a7fe30de8136f8482" }
-# 上游已将包名 `smux_v1` 重命名为 `smux_core`；通过 `package` 重命名保持本仓
-# `use smux_v1::...` 路径不变。
-smux_v1 = { package = "smux_core", git = "https://github.com/ljsnogard/smux_v1.rs.git", default-features = false }
-buffex_compio_adapt = { git = "https://github.com/ljsnogard/buffex.rs.git" }
+rpc_core_v1 = { git = "https://github.com/ljsnogard/mptp_rpc.git", branch = "chore/github-deps-9573e", default-features = false }
+rpc_svc_macro = { git = "https://github.com/ljsnogard/mptp_rpc.git", branch = "chore/github-deps-9573e" }
+# 固定到旧 API 的兼容迁移提交，避免上游包重命名与接口演进破坏本仓代码。
+smux_v1 = { git = "https://github.com/ljsnogard/smux_v1.rs.git", branch = "chore/github-deps-c31bebe", default-features = false }
+buffex_compio_adapt = { git = "https://github.com/ljsnogard/buffex.rs.git", branch = "chore/github-deps-bc22a12d" }
 
 
 # ── 通用工具：至少两个成员在用 ────────────────────────────────────────
