@@ -50,10 +50,10 @@ abs_buff = { git = "https://github.com/ljsnogard/buffex.rs.git" }
 abs_cancel = { git = "https://github.com/ljsnogard/cancel_rs.git" }
 gen_mcf2 = { git = "https://github.com/ljsnogard/cancel_rs.git" }
 
-abs_denco = { git = "https://github.com/ljsnogard/denco.rs.git" }
-denco_macro = { git = "https://github.com/ljsnogard/denco.rs.git" }
-mp_denco = { git = "https://github.com/ljsnogard/denco.rs.git" }
-json_denco = { git = "https://github.com/ljsnogard/denco.rs.git" }
+abs_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
+denco_macro = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
+mp_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
+json_denco = { git = "https://github.com/ljsnogard/denco.rs.git", branch = "dev/v0.2.0" }
 
 mm_ptr = { git = "https://github.com/ljsnogard/mm_ptr.git", branch = "dev/0.2.0" }
 
@@ -63,9 +63,11 @@ mm_ptr = { git = "https://github.com/ljsnogard/mm_ptr.git", branch = "dev/0.2.0"
 # 避免随 mptp_rpc 的后续重构引入接口变化。
 # `smux_v1` 取 github：`abs_mptp` 依赖的 `abs_smux` 也来自同一个 github 仓库，
 # 用 path 会变成两个 source。
-rpc_core_v1 = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "98985bea03eeab5b868835182c7b21553bd917f1", default-features = false }
-rpc_svc_macro = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "98985bea03eeab5b868835182c7b21553bd917f1" }
-smux_v1 = { git = "https://github.com/ljsnogard/smux_v1.rs.git", default-features = false }
+rpc_core_v1 = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "8f3b978ebd9e120bcbcfea8a7fe30de8136f8482", default-features = false }
+rpc_svc_macro = { git = "https://github.com/ljsnogard/mptp_rpc.git", rev = "8f3b978ebd9e120bcbcfea8a7fe30de8136f8482" }
+# 上游已将包名 `smux_v1` 重命名为 `smux_core`；通过 `package` 重命名保持本仓
+# `use smux_v1::...` 路径不变。
+smux_v1 = { package = "smux_core", git = "https://github.com/ljsnogard/smux_v1.rs.git", default-features = false }
 buffex_compio_adapt = { git = "https://github.com/ljsnogard/buffex.rs.git" }
 
 
